@@ -23,6 +23,30 @@
     <itunes:category text="Technology"/>
 
     <item>
+      <title>Wieściolist #004 – LLM de-anonimizuje dane, roboty Merza w Chinach, Gemini komponuje muzykę</title>
+      <link>https://wiesciolist.pl/wiesciolist_004.mp3</link>
+      <guid isPermaLink="false">wiesciolist-004</guid>
+      <pubDate>Sun, 15 Mar 2026 12:00:00 +0000</pubDate>
+      <description><![CDATA[
+        <p>W tym odcinku:</p>
+        <ul>
+          <li>Odcinek nagrany spontanicznie – po pracy, bez przygotowania</li>
+          <li>Zdrowie mózgu – zapowiedź tematu następnego numeru: raport World Economic Forum i McKinsey, zdrowy mózg jako waluta przyszłości</li>
+          <li>LLM i de-anonimizacja – modele językowe potrafią rozpoznać osobę po stylu pisania, łącząc anonimowe wpisy z dużą bazą danych</li>
+          <li>Przyszłość pracy i robotyka – Friedrich Merz odwiedza Chiny i stwierdza, że Europa przegapiła okno; pytanie czy opiekunowie osób starszych stracą pracę</li>
+          <li>Unitree G1 – humanoidalny robot Edwarda Warhockiego chodzi po ulicach, robi zakupy i tańczy; można go już zobaczyć w Polsce</li>
+          <li>Gemini i muzyka – nowa aktualizacja pozwala tworzyć melodie z tekstem i wokalem na podstawie krótkiego opisu</li>
+        </ul>
+      ]]></description>
+      <enclosure url="https://wiesciolist.pl/wiesciolist_004.mp3" length="3898972" type="audio/mpeg"/>
+      <itunes:title>Wieściolist #004</itunes:title>
+      <itunes:summary>LLM-y de-anonimizują ludzi po stylu pisania, Friedrich Merz odkrywa robotykę w Chinach, humanoidalny Unitree G1 już w Polsce, Gemini tworzy muzykę z wokali.</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>4</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+
+    <item>
       <title>Wieściolist #003 – Smart odkurzacze szpiegują 7000 domów, Anthropic odmawia Pentagonowi, Claude vs ChatGPT</title>
       <link>https://wiesciolist.pl/wiesciolist_003.mp3</link>
       <guid isPermaLink="false">wiesciolist-003</guid>
