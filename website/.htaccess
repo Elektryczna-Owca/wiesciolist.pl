@@ -1,0 +1,15 @@
+# Block indexers and AI crawlers (Apache, OVH shared hosting)
+
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai"
+    Header always set Referrer-Policy "no-referrer"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Always allow robots.txt so crawlers can read the Disallow rules.
+    RewriteCond %{REQUEST_URI} !^/robots\.txt$
+    RewriteCond %{HTTP_USER_AGENT} (GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|Claude-SearchBot|Claude-User|anthropic-ai|Google-Extended|GoogleOther|Googlebot|Bingbot|CCBot|PerplexityBot|Perplexity-User|Bytespider|Amazonbot|Applebot|Applebot-Extended|Meta-ExternalAgent|Meta-ExternalFetcher|FacebookBot|cohere-ai|cohere-training-data-crawler|Diffbot|ImagesiftBot|Omgilibot|YouBot|DuckAssistBot|MistralAI-User|AI2Bot|Timpibot|PetalBot|Baiduspider|YandexBot|SemrushBot|AhrefsBot|MJ12bot|DotBot|DataForSeoBot|SeznamBot|Sogou|Kagibot|PanguBot|img2dataset|Scrapy|Bytedance) [NC,OR]
+    RewriteCond %{HTTP_USER_AGENT} (crawl|spider|scrape|slurp|python-requests|curl\/|wget|GPT|Claude) [NC]
+    RewriteRule ^ - [F,L]
+</IfModule>

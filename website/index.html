@@ -1,224 +1,99 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wieściolist - Twój Newsletter</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Wieściolist - Twój Newsletter</title>
+<style>
+:root{--kraft:#c9a672;--kraft2:#b8925c;--brown:#3a2a1a;--cream:#f7eddb;--hop:#55743a;--red:#a8432b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--brown);font:18px/1.6 "Trebuchet MS",Verdana,system-ui,sans-serif;
+ background:var(--kraft) repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 7px),radial-gradient(ellipse at top,rgba(255,255,255,.18),transparent 60%)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Rockwell,"Roboto Slab",Georgia,serif;margin:0}
+/* label card */
+.label{background:var(--cream);border:3px solid var(--brown);outline:2px dashed var(--brown);outline-offset:-12px;border-radius:14px;box-shadow:6px 8px 0 rgba(58,42,26,.35);padding:34px 36px}
+.hero{margin:44px auto 26px;text-align:center;position:relative;padding-top:84px}
+.badge{position:absolute;top:-34px;left:50%;transform:translateX(-50%) rotate(-4deg);background:var(--hop);color:var(--cream);width:112px;height:112px;border-radius:50%;border:3px solid var(--brown);display:grid;place-items:center;font:700 13px/1.2 Rockwell,Georgia,serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 0 5px var(--cream),0 0 0 8px var(--hop)}
+.hero h1{font-weight:900;font-size:clamp(40px,9vw,84px);line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+.hero .sub{font-family:Rockwell,Georgia,serif;letter-spacing:.3em;text-transform:uppercase;font-size:13px;margin:10px 0 18px;color:var(--hop);font-weight:700}
+.hero p{max-width:560px;margin:8px auto}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 30px}
+nav a{background:var(--brown);color:var(--cream);text-decoration:none;padding:6px 14px;border-radius:99px;font-size:14px;font-weight:700;letter-spacing:.06em}
+nav a:hover{background:var(--red)}
+section{margin:0 0 30px}
+.label h2{font-size:30px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.label h2::after{content:"";flex:1;border-top:3px double var(--brown)}
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;margin-top:20px}
+.cap{text-align:center}
+.cap i{display:grid;place-items:center;width:104px;height:104px;margin:0 auto 10px;border-radius:50%;background:var(--kraft2);border:3px solid var(--brown);font-style:normal;font-size:38px;box-shadow:inset 0 0 0 6px var(--kraft),inset 0 0 0 8px var(--brown)}
+.cap b{display:block;font-family:Rockwell,Georgia,serif;line-height:1.2}
+.cap small{color:var(--hop);font-weight:700}
+.ingr{list-style:none;padding:0;margin:0;counter-reset:s}
+.ingr li{counter-increment:s;padding:10px 0 10px 54px;position:relative;border-bottom:2px dotted var(--kraft2)}
+.ingr li::before{content:counter(s);position:absolute;left:0;top:8px;width:38px;height:38px;border-radius:50%;background:var(--red);color:var(--cream);display:grid;place-items:center;font:700 18px Rockwell,Georgia,serif}
+.ingr b{font-family:Rockwell,Georgia,serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);padding:2px 12px;border-radius:6px;font:700 14px Rockwell,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-3deg);margin-bottom:10px}
+footer{text-align:center;padding:10px 0 46px;font-family:Rockwell,Georgia,serif;font-weight:700}
+@media(max-width:700px){.two{grid-template-columns:1fr}.label{padding:28px 20px}}
+</style>
 </head>
-<body class="bg-gray-50">
-    <!-- Navigation -->
-    <nav class="bg-white shadow-lg fixed w-full z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center">
-                    <a href="#" class="text-2xl font-bold text-indigo-600">Wieściolist</a>
-                </div>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#witaj" class="text-gray-700 hover:text-indigo-600">Witaj</a>
-                    <a href="#co-to-jest" class="text-gray-700 hover:text-indigo-600">Co to jest?</a>
-                    <a href="#po-co" class="text-gray-700 hover:text-indigo-600">Po co?</a>
-                    <a href="#kontakt" class="text-gray-700 hover:text-indigo-600">Kontakt</a>
-                    <a href="#wypisanie" class="text-gray-700 hover:text-indigo-600">Wypisanie</a>
-                    <a href="#zasady" class="text-gray-700 hover:text-indigo-600">Zasady</a>
-                </div>
-                <div class="md:hidden flex items-center">
-                    <button class="mobile-menu-button p-2 rounded-md text-gray-700 hover:text-indigo-600">
-                        <i class="fas fa-bars text-2xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <!-- Mobile menu -->
-        <div class="mobile-menu hidden md:hidden">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#witaj" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Witaj</a>
-                <a href="#co-to-jest" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Co to jest?</a>
-                <a href="#po-co" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Po co?</a>
-                <a href="#kontakt" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Kontakt</a>
-                <a href="#wypisanie" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Wypisanie</a>
-                <a href="#zasady" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Zasady</a>
-            </div>
-        </div>
-    </nav>
+<body>
+<div class="wrap">
+  <header class="label hero">
+    <div class="badge">Warzone<br>ręcznie</div>
+    <h1>Wieściolist</h1>
+    <div class="sub">Kraftowy · co poniedziałek · od 2025</div>
+    <p><b>Witaj</b> na oficjalnej stronie naszego Wieściolistu. Nie ma nas w Google ani w mediach społecznościowych. Nawet rolki nie mamy na insta.</p>
+    <p>Wobec tego, skoro tutaj jesteś, to musisz być jednym z naszych znajomych :)</p>
+  </header>
 
-    <!-- Hero Section -->
-    <section id="witaj" class="pt-24 pb-12 bg-gradient-to-r from-indigo-500 to-purple-600">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-            <div class="text-center">
-                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">Witaj</h1>
-                <p class="text-xl text-white/90 mb-8">na oficjalnej stronie naszego Wieścioslistu. Strona nie jest indeksowana przez Google, żadne AI nie powinno jej znaleźć, nie ma nas na żadnych mediach społecznościowych. Nawet rolki nie mamy na insta.</p>
-                <p class="text-xl text-white/90 mb-8">Wobec tego, musisz być jednym z naszych znajomych :).</p>
-            </div>
-        </div>
-    </section>
+  <nav>
+    <a href="#co-to-jest">Co to jest?</a><a href="#o-czym">O czym?</a><a href="#po-co">Po co?</a>
+    <a href="#kontakt">Kontakt</a><a href="#wypisanie">Wypisanie</a><a href="#zasady">Skład</a>
+  </nav>
 
-    <!-- Co to jest? Section -->
-    <section id="co-to-jest" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Co to jest?</h2>
-                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
-            </div>
-            <div class="max-w-3xl mx-auto text-center">
-                <p class="text-lg text-gray-600 mb-8">
-                    Newsletter, czyli po prostu wysyłany regularnie email. W naszym wypadku w każdy poniedziałek.
-                    Nazwę wymyśliła Iza, za co dostała dożywotnią, darmową subskrypcję!
-                    Póki co daliśmy radę co tydzień - z jedną przerwą wakacyjną, chociaż czasami z lekkim opóźnieniem.
-                    Projekt powstał w pierwszej połowie 2025 roku, autorami byli Tomek i Greg.
-                    Później dołączyły do nas Daria i Viola. Natomiast Greg  wyjechał w szeroki świat, robić karierę - i zapomniał o nas... ;).
-                </p>
-                <p class="text-lg text-gray-600">
-                    Na tej stronie natomiast zamieszczamy ogólne informacje o naszym projekcie, tak żeby wyglądało profesjonalnie.
-                </p>
-            </div>
-        </div>
-    </section>
+  <section id="co-to-jest" class="label">
+    <h2>Co to jest?</h2>
+    <p>Newsletter, czyli po prostu wysyłany regularnie email. W naszym wypadku w każdy poniedziałek. Nazwę wymyśliła Iza, za co dostała dożywotnią, darmową subskrypcję!</p>
+    <p>Daliśmy radę co tydzień – z jedną przerwą wakacyjną. Projekt powstał w 2025 roku, autorami byli Tomek i Greg. Później dołączyły Daria i Viola, a Greg wyjechał w szeroki świat robić karierę – i zapomniał o nas ;)</p>
+  </section>
 
-    <!-- O czym? Section -->
-    <section id="o-czym" class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">O czym?</h2>
-                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
-            </div>
-            <div class="max-w-3xl mx-auto">
-                <p class="text-lg text-gray-600 mb-8 text-center">Piszemy głównie na tematy związane z:</p>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="bg-white p-6 rounded-lg shadow-lg">
-                        <div class="text-indigo-600 text-4xl mb-4">
-                            <i class="fas fa-shield-alt"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-3 text-indigo-600">Cyberbezpieczeństwo i prywatność</h3>
-                        <p class="text-gray-600">Tomek</p>
-                    </div>
-                    <div class="bg-white p-6 rounded-lg shadow-lg">
-                        <div class="text-indigo-600 text-4xl mb-4">
-                            <i class="fas fa-robot"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-3 text-indigo-600">Sztuczna inteligencja</h3>
-                        <p class="text-gray-600">Viola i Daria</p>
-                    </div>
-                    <div class="bg-white p-6 rounded-lg shadow-lg">
-                        <div class="text-indigo-600 text-4xl mb-4">
-                            <i class="fas fa-hat-wizard"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-3 text-indigo-600">Przemyślenia i wellbeing</h3>
-                        <p class="text-gray-600">Viola i Daria</p>
-                    </div>
-                    <div class="bg-white p-6 rounded-lg shadow-lg">
-                        <div class="text-indigo-600 text-4xl mb-4">
-                            <i class="fas fa-laugh-beam"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-3 text-indigo-600">Sekcja humorystyczna</h3>
-                        <p class="text-gray-600">Tomek</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section id="o-czym" class="label">
+    <h2>O czym?</h2>
+    <div class="caps">
+      <div class="cap"><i>🛡️</i><b>Cyberbezpieczeństwo i prywatność</b><small>Tomek</small></div>
+      <div class="cap"><i>🤖</i><b>Sztuczna inteligencja</b><small>Viola i Daria</small></div>
+      <div class="cap"><i>🧘</i><b>Przemyślenia i wellbeing</b><small>Viola i Daria</small></div>
+      <div class="cap"><i>😂</i><b>Sekcja humorystyczna</b><small>Tomek</small></div>
+    </div>
+  </section>
 
-    <!-- Po co? Section -->
-    <section id="po-co" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Po co?</h2>
-                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
-            </div>
-            <div class="max-w-3xl mx-auto text-center">
-                <p class="text-lg text-gray-600">
-                    Dobre pytanie, w sumie czy wszystko musi mieć jakieś uzasadnienie? My piszemy, parę osób przeczyta… i w sumie tyle.
-                </p>
-            </div>
-        </div>
-    </section>
+  <div class="two">
+    <section id="po-co" class="label"><h2>Po co?</h2><p>Dobre pytanie – czy wszystko musi mieć uzasadnienie? My piszemy, parę osób przeczyta… i w sumie tyle.</p></section>
+    <section id="wypisanie" class="label"><h2>Wypisanie</h2><p>Masz dosyć? Kliknij „odpowiedz” i napisz: <b>„dajcie mi Święty Spokój”</b>.</p></section>
+  </div>
 
-    <!-- Kontakt Section -->
-    <section id="kontakt" class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Kontakt z nami</h2>
-                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
-            </div>
-            <div class="max-w-3xl mx-auto text-center">
-                <p class="text-lg text-gray-600 mb-8">
-                    Aby odpisać, wystarczy nacisnąć "odpowiedz". Adres do odpowiedzi, to prywatny email Tomka.
-                </p>
-                <p class="text-lg text-gray-600">
-                    Bardzo prosimy o podsyłanie nam materiałów, linków o których warto wspomnieć. Jeżeli chcecie się ogólnie czymś pochwalić / podzielić, to śmiało.
-                </p>
-            </div>
-        </div>
-    </section>
+  <section id="kontakt" class="label">
+    <h2>Kontakt</h2>
+    <p>Aby odpisać, wystarczy nacisnąć „odpowiedz” – adres prowadzi do prywatnego emaila Tomka. Podsyłajcie linki i materiały, chwalcie się i dzielcie, śmiało.</p>
+  </section>
 
-    <!-- Wypisanie Section -->
-    <section id="wypisanie" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Wypisanie</h2>
-                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
-            </div>
-            <div class="max-w-3xl mx-auto text-center">
-                <p class="text-lg text-gray-600">
-                    Jeżeli masz dosyć nas albo tego co piszemy, to kliknij "odpowiedz" i wyślij nam email o treści "dajcie mi Święty Spokój".
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Zasady Section -->
-    <section id="zasady" class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Zasady</h2>
-                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
-            </div>
-            <div class="max-w-3xl mx-auto space-y-8">
-                <div class="bg-white p-6 rounded-lg">
-                    <h3 class="text-xl font-semibold mb-3 text-indigo-600">1. Bez AI</h3>
-                    <p class="text-gray-600">Będziemy ostatnim na świecie newsletterem pisanym bez użycia AI. W dzisiejszych czasach to rewolucja - pisane bez użycia ChatGPT. Oznacza to, że otrzymujecie treści oryginalne ale na pewno nie tak dopracowane stylistycznie jak przy użyciu generatora. Innymi słowy - proszę nam wybaczyć pomyłki i niedociągnięcia. Na pewno będą - choć robimy co możemy (tzn. Tomek robi, poprawiając błędy ortograficzne w tekstach Grega).</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg">
-                    <h3 class="text-xl font-semibold mb-3 text-indigo-600">2. Tematy</h3>
-                    <p class="text-gray-600">Nie interesujemy się polityką ani religią.</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg">
-                    <h3 class="text-xl font-semibold mb-3 text-indigo-600">3. Wiarygodność</h3>
-                    <p class="text-gray-600">Wiadomości staramy się sprawdzać rzetelnie - jeżeli napiszemy coś nie tak, bardzo prosimy o informację - sprostujemy w następnym wydaniu.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center">
-                <h2 class="text-2xl font-bold mb-4">Wieściolist</h2>
-                <p class="text-gray-400 mb-6">Życzymy Ci miłego dnia.</p>
-                <!-- <p class="mt-8 text-gray-400 text-sm">
-                    © 2024 Wieściolist
-                </p> -->
-            </div>
-        </div>
-    </footer>
-
-    <!-- Mobile menu script -->
-    <script>
-        const mobileMenuButton = document.querySelector('.mobile-menu-button');
-        const mobileMenu = document.querySelector('.mobile-menu');
-
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('.mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-    </script>
+  <section id="zasady" class="label">
+    <span class="stamp">100% człowiek</span>
+    <h2>Skład i zasady</h2>
+    <ol class="ingr">
+      <li><b>Bez AI.</b> Ostatni na świecie newsletter pisany bez ChatGPT. Mogą zdarzyć się pomyłki – Tomek poprawia ortografię w tekstach Grega, ale nie wszystko.</li>
+      <li><b>Tematy.</b> Nie interesujemy się polityką ani religią.</li>
+      <li><b>Wiarygodność.</b> Wiadomości sprawdzamy rzetelnie. Jeśli coś nie gra – dajcie znać, sprostujemy w następnym wydaniu.</li>
+    </ol>
+  </section>
+  <footer>Życzymy Ci miłego dnia! 🍺</footer>
+</div>
 </body>
-</html> 
+</html>
